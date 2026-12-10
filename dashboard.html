@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOMETA CMS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#173044;font-family:Arial,sans-serif}
+header{background:#09263a;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
+main{max-width:1000px;margin:35px auto;padding:0 20px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 15px #0000000b}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd6dd;border-radius:7px;margin:7px 0 16px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{padding:11px 17px;border:0;border-radius:7px;background:#16a795;color:white;cursor:pointer;font-weight:bold}
+button.danger{background:#c94d4d}
+button.secondary{background:#547083}
+.item{border-top:1px solid #e5eaee;padding:17px 0}
+.item h3{margin:0 0 7px}
+.muted{color:#718493;font-size:13px}
+#status{margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <strong>KOMETA / CONTENT MANAGEMENT</strong>
+  <button id="logout" class="secondary">Logout</button>
+</header>
+<main>
+  <section class="panel">
+    <h2>Tambah / Edit Konten</h2>
+    <form id="contentForm">
+      <label>Content Key (unik, contoh: hero_title)</label>
+      <input id="key" required placeholder="hero_title">
+      <label>Konten Bahasa Indonesia</label>
+      <textarea id="contentId" placeholder="Tulis konten Bahasa Indonesia"></textarea>
+      <label>Content in English</label>
+      <textarea id="contentEn" placeholder="Write English content"></textarea>
+      <button type="submit">Simpan Konten</button>
+      <button type="button" id="reset" class="secondary">Bersihkan</button>
+    </form>
+    <div id="status" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Konten Tersimpan</h2>
+    <div id="contentList">Memuat konten...</div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+<script>
+const db = window.kometaDB;
+const form = document.getElementById("contentForm");
+const statusBox = document.getElementById("status");
+const list = document.getElementById("contentList");
+
+async function start() {
+  const session = await window.kometaAdmin.getSession();
+  if (!session) {
+    location.href = "admin.html";
+    return;
+  }
+
+  const { data: admin, error } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (error || !admin) {
+    await db.auth.signOut();
+    location.href = "admin.html";
+    return;
+  }
+
+  loadContent();
+}
+
+async function loadContent() {
+  const { data, error } = await db
+    .from("site_content")
+    .select("*")
+    .order("content_key");
+
+  if (error) {
+    list.textContent = "Gagal memuat: " + error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+  if (!data.length) {
+    list.textContent = "Belum ada konten. Tambahkan konten pertama di atas.";
+    return;
+  }
+
+  data.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.content_key;
+
+    const preview = document.createElement("p");
+    preview.textContent = item.content_id;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => {
+      document.getElementById("key").value = item.content_key;
+      document.getElementById("contentId").value = item.content_id;
+      document.getElementById("contentEn").value = item.content_en;
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+
+    const del = document.createElement("button");
+    del.textContent = "Hapus";
+    del.className = "danger";
+    del.style.marginLeft = "8px";
+    del.onclick = async () => {
+      if (!confirm("Hapus konten " + item.content_key + "?")) return;
+      const {error} = await db.from("site_content")
+        .delete().eq("content_key", item.content_key);
+      if (error) alert(error.message);
+      else loadContent();
+    };
+
+    row.append(heading, preview, edit, del);
+    list.appendChild(row);
+  });
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  statusBox.textContent = "Menyimpan...";
+
+  const content_key = document.getElementById("key").value.trim();
+  const content_id = document.getElementById("contentId").value;
+  const content_en = document.getElementById("contentEn").value;
+
+  const {error} = await db.from("site_content").upsert({
+    content_key,
+    content_id,
+    content_en,
+    updated_at: new Date().toISOString(),
+    updated_by: (await db.auth.getUser()).data.user.id
+  });
+
+  if (error) {
+    statusBox.textContent = "Gagal: " + error.message;
+    return;
+  }
+
+  statusBox.textContent = "Konten berhasil disimpan!";
+  form.reset();
+  loadContent();
+});
+
+document.getElementById("reset").onclick = () => {
+  form.reset();
+  statusBox.textContent = "";
+};
+
+document.getElementById("logout").onclick = async () => {
+  await window.kometaAdmin.logout();
+  location.href = "admin.html";
+};
+
+start().catch(error => {
+  statusBox.textContent = "Terjadi kesalahan: " + error.message;
+});
+</script>
+</body>
+</html>
