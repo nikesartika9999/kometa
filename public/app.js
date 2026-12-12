@@ -30,7 +30,7 @@ const PROG=[
 ['Research & Partnership|Research & Partnership','Kolaborasi riset dengan perguruan tinggi dan lembaga riset.|Research collaboration with universities and institutes.','Mengubah hasil riset menjadi penerapan lapangan.|Turn research into field application.','Universitas, lembaga riset, industri.|Universities, research institutes, industry.','Riset bersama, uji lapangan, publikasi.|Joint research, field trials, publications.','Inovasi yang dapat diterapkan di lapangan.|Field-applicable innovation.','Semua sektor|All sectors']];
 const PF=['Gambaran Umum|Overview','Tujuan Strategis|Strategic Objectives','Target Peserta|Target Participants','Kegiatan Utama|Key Activities','Hasil Pengembangan yang Diharapkan|Expected Development Outcomes','Sektor Terkait|Related Sectors'];
 const ECO=[
-['Land & Asset Intelligence|Land & Asset Intelligence','Pemetaan dan analisis potensi lahan berbasis GIS, pemantauan melalui data spasial dan satelit, perencanaan agroforestry, pengelolaan vegetasi dan kalender tanam, inventarisasi aset, serta dashboard untuk memantau kinerja lahan dan wilayah.|GIS-based land mapping and potential analysis, spatial and satellite monitoring, agroforestry planning, vegetation and planting calendar management, asset inventory, and dashboards for monitoring land and regional performance.'],
+['Land & Asset Intelligence|Land & Asset Intelligence','KOMETA Land Intelligence untuk pemetaan dan analisis potensi lahan, pemantauan melalui data spasial dan satelit, perencanaan agroforestry, pengelolaan vegetasi dan kalender tanam, inventarisasi aset, serta dashboard untuk memantau kinerja lahan dan wilayah.|KOMETA Land Intelligence for land mapping and potential analysis, spatial and satellite monitoring, agroforestry planning, vegetation and planting calendar management, asset inventory, and dashboards for monitoring land and regional performance.'],
 ['People & Business Development|People & Business Development','Penguatan petani, kelompok tani, koperasi, UMKM, dan komunitas melalui pendampingan, pengembangan kapasitas, akses pembiayaan, serta penciptaan peluang usaha berbasis potensi lokal.|Empowering farmers, farmer groups, cooperatives, MSMEs, and communities through mentoring, capacity building, financing access, and business opportunities based on local potential.'],
 ['Production & Smart Farming|Production & Smart Farming','Pengembangan produksi pertanian dan perikanan melalui praktik budidaya cerdas, teknologi sensor dan IoT, pengelolaan input, pemantauan produktivitas, serta integrasi data produksi.|Developing agricultural and fisheries production through smart cultivation, sensor and IoT technologies, input management, productivity monitoring, and integrated production data.'],
 ['Processing & Industrial Development|Processing & Industrial Development','Pengembangan pascapanen, pengolahan hasil, industri berbasis komoditas, pemanfaatan limbah, dan hilirisasi untuk meningkatkan nilai tambah serta efisiensi sumber daya.|Developing post-harvest handling, processing, commodity-based industries, waste utilization, and downstream industries to increase value and resource efficiency.'],
@@ -42,7 +42,7 @@ const AUD=[['Investor|Investors','Peluang proyek agromaritim terstruktur.|Struct
 const TECH=[['AI|AI'],['GIS|GIS'],['IoT|IoT'],['Data Intelligence|Data Intelligence'],['Digital Agriculture|Digital Agriculture'],['Supply Chain Intelligence|Supply Chain Intelligence']];
 const ROAD=[
 ['Fase 1 — Fondasi Digital|Phase 1 — Digital Foundation',['Basis data anggota & pemangku kepentingan|Member & stakeholder database','Manajemen bisnis & proyek|Business & project management','Informasi dasar aset & lahan|Basic asset & land information','Informasi komoditas|Commodity information','Arsitektur data terpusat|Centralized data architecture']],
-['Fase 2 — Intelijen & Integrasi|Phase 2 — Intelligence & Integration',['GIS & intelijen lahan|GIS & land intelligence','Analitik berbantuan AI|AI-assisted analytics','Integrasi IoT|IoT integration','Visibilitas rantai pasok|Supply chain visibility','Informasi koperasi & pembiayaan|Cooperative & financing information','Integrasi marketplace|Marketplace integration']],
+['Fase 2 — Intelijen & Integrasi|Phase 2 — Intelligence & Integration',['KOMETA Land Intelligence|KOMETA Land Intelligence','Analitik berbantuan AI|AI-assisted analytics','Integrasi IoT|IoT integration','Visibilitas rantai pasok|Supply chain visibility','Informasi koperasi & pembiayaan|Cooperative & financing information','Integrasi marketplace|Marketplace integration']],
 ['Fase 3 — Ekosistem Agromaritim Terhubung|Phase 3 — Connected Agromaritime Ecosystem',['Ekosistem digital terintegrasi|Integrated digital ecosystem','Analitik lanjutan|Advanced analytics','Integrasi lintas sektor|Cross-sector integration','Integrasi API & enterprise|API & enterprise integration','Ekosistem nasional & internasional yang skalabel|Scalable national & international ecosystem']]];
 const PART=['Investasi|Investment','Kolaborasi Pemerintah|Government Collaboration','Kemitraan Industri|Industry Partnership','Pengembangan Petani|Farmer Development','Pengembangan Lahan|Land Development','Kolaborasi Riset|Research Collaboration','Kemitraan Global|Global Partnership'];
 const INS=['Wawasan Pertanian & Komoditas|Agriculture & Commodity Insights','Teknologi & Inovasi|Technology & Innovation','Pengembangan Agromaritim|Agromaritime Development','Perspektif Investasi|Investment Perspectives','Riset & Publikasi|Research & Publications','Kabar KOMETA|KOMETA Updates'];
@@ -114,7 +114,7 @@ const eco=()=>{const n=ECO.length;return sec('eco','Ekosistem|Ecosystem','Ekosis
 const sectors=(full)=>{
 const names=['Agriculture','Plantation','Aquaculture','Fisheries','Livestock'];
 return sec('sectors','Platform Sektor|Sector Platforms','Lima Sektor Pengembangan KOMETA|Five KOMETA Development Sectors',
-`<p class="lead">${T('Pilih sektor untuk melihat pendekatan pengembangan, GIS, teknologi, dan peluang integrasinya.|Select a sector to explore its development approach, GIS, technology and integration opportunities.')}</p>
+`<p class="lead">${T('Pilih sektor untuk melihat pendekatan pengembangan, KOMETA Land Intelligence, teknologi, dan peluang integrasinya.|Select a sector to explore its development approach, KOMETA Land Intelligence, technology and integration opportunities.')}</p>
 <div class="sector-list">${SECT.map((s,i)=>`<a class="sector-row" href="#/sectors/${i}">
 <span class="sector-number">0${i+1}</span>
 <span class="sector-name"><strong>KOMETA ${T(s[0])}</strong><small>${T(s[1])}</small></span>
@@ -133,8 +133,73 @@ const roadmap=()=>sec('road','Peta Jalan|Roadmap','Peta Jalan Pengembangan Tekno
 const mart=()=>sec('mart','','',`<div class="mart"><p class="wm">KOMETA Mart</p><h2>${T('Menghubungkan Produk Pertanian ke Pasar yang Lebih Luas.|Connecting Agricultural Products to Wider Markets.')}</h2><p class="lead">${T('Inisiatif marketplace untuk transaksi B2B, B2C, dan B2B2C produk pertanian dan komoditas, distribusi, serta layanan digital pendukung.|A marketplace initiative for B2B, B2C and B2B2C trade in agricultural products and commodities, distribution, and supporting digital services.')}</p><div class="chips">${['B2B','B2C','B2B2C','Produsen|Producers','Pembeli|Buyers','Distributor|Distributors','Mitra Bisnis|Business Partners'].map(c=>`<span>${T(c)}</span>`).join('')}</div><div class="note" style="color:#202A24">${T('Marketplace belum aktif. Ini adalah inisiatif dalam tahap perencanaan; tidak ada transaksi nyata di situs ini.|The marketplace is not live yet. This is an initiative in planning; no real transactions occur on this site.')}</div><p>${btn('contact','Jelajahi KOMETA Mart|Explore KOMETA Mart')}</p></div>`);
 const partner=()=>sec('partner','Kemitraan|Partnership','Mari Bangun Masa Depan Agromaritim Bersama.|Let\u2019s Build the Future of Agromaritime Together.',`<div class="grid">${PART.map((p,i)=>`<a class="card" href="#/contact?t=${i}"><span class="num">0${i+1}</span><h3>${T(p)}</h3></a>`).join('')}</div><p style="margin-top:24px">${btn('contact','Hubungi Kami|Contact Us','d')}</p>`,'s');
 const insights=()=>sec('insights','Wawasan|Insights','Wawasan & Pembaruan|Insights & Updates',`<div class="note">${T('Placeholder editorial — belum ada artikel yang dipublikasikan.|Editorial placeholders — no articles published yet.')}</div><div class="grid">${INS.map(i=>`<div class="card"><span class="tag exp">Placeholder</span><h3 style="margin-top:10px">${T(i)}</h3><p>${T('Artikel akan segera hadir.|Articles coming soon.')}</p></div>`).join('')}</div>`);
-const about=()=>head('Tentang KOMETA|About KOMETA','Profil korporat KOMETA.|KOMETA corporate profile.')+`<div class="w det" style="padding:30px 20px"><img class="about-visual" src="/assets/home-about.jpeg" alt="KOMETA integrated agromaritime ecosystem" loading="lazy">${[['Pengantar Perusahaan|Company Introduction','KOMETA adalah ekosistem agromaritim terintegrasi yang menggabungkan pengembangan agromaritim, teknologi, fasilitasi investasi, dan integrasi pasar. Detail badan hukum: |KOMETA is an integrated agromaritime ecosystem combining agromatime development, technology, investment facilitation and market integration. Legal entity details: '],['Visi|Vision','Menjadi ekosistem agribisnis terintegrasi terdepan yang menghubungkan teknologi, investasi, produksi, dan pasar untuk menciptakan nilai ekonomi berkelanjutan.|To become a leading integrated agribusiness ecosystem that connects technology, investment, production and markets to create sustainable economic value.'],['Misi|Mission','Membuka potensi lahan dan pertanian; memberdayakan petani dan pelaku agribisnis; mengintegrasikan teknologi; menghubungkan modal dengan proyek produktif; memperkuat konektivitas industri dan pasar; mendukung pembangunan berkelanjutan dan inklusif.|Unlock agricultural and land potential; empower farmers and agribusiness participants; integrate technology; connect capital with productive projects; strengthen industrial and market connectivity; support sustainable, inclusive development.'],['Pendekatan Strategis & Model Ekosistem|Strategic Approach & Ecosystem Model','Lahan, manusia, teknologi, modal, produksi, dan pasar dikembangkan sebagai satu sistem yang saling terhubung.|Land, people, technology, capital, production and markets are developed as one connected system.'],['Pilar Bisnis Inti|Core Business Pillars','Platform Sektor; KOMETA Mart; Teknologi & Intelijen; Investasi & Pengembangan Proyek.|Sector Platforms; KOMETA Mart; Technology & Intelligence; Investment & Project Development.'],['Jaringan Pemangku Kepentingan|Stakeholder Network','Investor, pemerintah, perusahaan, petani, universitas, pemilik lahan, mitra internasional.|Investors, government, companies, farmers, universities, landowners, international partners.'],['Arah Pengembangan Jangka Panjang|Long-term Direction','Lihat peta jalan teknologi dan program pengembangan.|See the technology roadmap and development programs.']].map((s,i)=>`<section><h3>${T(s[0])}</h3><p>${T(s[1])}${i==0?ph():''}</p></section>`).join('')}<div class="note">${T('Pernyataan visi/misi adalah usulan editorial dan dapat disempurnakan.|Vision/mission statements are proposed editorial text and may be refined.')}</div></div>`;
-const contact=(q)=>{const t=+(q.get('t')??-1);return head('Kontak & Kemitraan|Contact & Partnership','Sampaikan minat kolaborasi Anda.|Tell us about your collaboration interest.')+`<div class="w" style="padding:30px 20px"><div class="note">${T('Pesan melalui formulir ini akan disimpan dalam sistem KOMETA untuk ditindaklanjuti oleh tim.|Messages submitted through this form will be stored in the KOMETA system for team follow-up.')}</div><form id="cf" novalidate><label>${T('Nama|Name')}<input name="name" autocomplete="name" required><span class="err" data-e="name"></span></label><label>Email<input name="email" type="email" autocomplete="email" required><span class="err" data-e="email"></span></label><label>${T('Jalur kemitraan|Partnership pathway')}<select name="type">${PART.map((p,i)=>`<option ${i===t?'selected':''}>${T(p)}</option>`).join('')}</select></label><label>${T('Pesan|Message')}<textarea name="msg" rows="5" required></textarea><span class="err" data-e="msg"></span></label><button class="btn d" type="submit">${T('Kirim Pesan|Submit Message')}</button><div id="fs-out" role="status"></div></form></div>`};
+const about=()=>head('Tentang KOMETA|About KOMETA','Profil kelembagaan dan ekosistem KOMETA.|KOMETA institutional profile and ecosystem.')+`
+<div class="w det" style="padding:30px 20px">
+  <img class="about-visual" src="/assets/home-about.jpeg" alt="KOMETA integrated agromaritime ecosystem" loading="lazy">
+
+  <section>
+    <h3>${T('Profil KOMETA|KOMETA Profile')}</h3>
+    <p><strong>KOMETA (Koperasi Jasa Multi Pihak Modern Teknologi Nusantara)</strong> ${T('adalah koperasi modern berbasis teknologi yang berfokus pada penguatan dan pemberdayaan ekonomi rakyat Indonesia.|is a modern technology-based multi-stakeholder cooperative focused on strengthening and empowering Indonesia’s people-driven economy.')}</p>
+    <p>${T('KOMETA mengintegrasikan pelaku di sektor Agro Maritim dalam satu ekosistem kolaboratif yang terstruktur, terukur, dan berkelanjutan.|KOMETA integrates stakeholders across the Agro-Maritime sectors into one structured, measurable, and sustainable collaborative ecosystem.')}</p>
+    <p>${T('KOMETA hadir sebagai solusi atas tantangan ekonomi kerakyatan yang masih terfragmentasi, dengan membangun sistem yang menghubungkan produksi, sumber daya manusia, aset, modal, dan pasar secara menyeluruh dari hulu ke hilir.|KOMETA addresses the fragmentation of the people’s economy by building an integrated system connecting production, human resources, assets, capital, and markets from upstream to downstream.')}</p>
+  </section>
+
+  <section>
+    <h3>${T('Legalitas Kelembagaan|Institutional Legality')}</h3>
+    <div class="legal-kometa" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+      <div style="padding:20px;background:#F5F1E8;border-radius:12px">
+        <strong>${T('Akta Pendirian|Deed of Establishment')}</strong>
+        <p>Nomor 29</p>
+        <p>${T('Tanggal 26 Desember 2024|Dated 26 December 2024')}</p>
+      </div>
+      <div style="padding:20px;background:#F5F1E8;border-radius:12px">
+        <strong>KEMENKUMHAM</strong>
+        <p>AHU-0000281.AH.01.29.TAHUN 2025</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>${T('Visi|Vision')}</h3>
+    <p>${T('Menjadi koperasi multi pihak modern pertama yang terdepan dalam membangun ekosistem ekonomi rakyat yang tangguh, inklusif, dan berkelanjutan di Indonesia.|To become the first leading modern multi-stakeholder cooperative in building a resilient, inclusive, and sustainable people-driven economic ecosystem in Indonesia.')}</p>
+  </section>
+
+  <section>
+    <h3>${T('Misi|Mission')}</h3>
+    <ol>
+      <li>${T('Membangun ekosistem koperasi modern berbasis teknologi bagi anggota sektor Agro Maritim.|Build a technology-based modern cooperative ecosystem for members in the Agro-Maritime sectors.')}</li>
+      <li>${T('Meningkatkan kapasitas anggota melalui akses pasar dan pengembangan SDM yang adaptif dalam menghadapi perubahan industri.|Strengthen members’ capacity through market access and human resource development that adapts to industry changes.')}</li>
+      <li>${T('Meningkatkan produktivitas dan daya saing anggota melalui pendampingan dan inovasi berkelanjutan.|Increase members’ productivity and competitiveness through continuous assistance and innovation.')}</li>
+    </ol>
+  </section>
+
+  <section style="padding:28px;background:#F5F1E8;border-radius:14px;text-align:center">
+    <h3>${T('Komitmen KOMETA|KOMETA Commitment')}</h3>
+    <p style="font-size:clamp(19px,2.5vw,27px);font-weight:700;color:#305986">
+      ${T('Menghubungkan Petani, Nelayan, Peternak, UMKM, Talenta, dan Modal dalam Satu Ekosistem Berbasis Teknologi|Connecting Farmers, Fishers, Livestock Producers, MSMEs, Talent, and Capital in One Technology-Based Ecosystem')}
+    </p>
+    <p style="font-size:clamp(24px,3vw,34px);font-weight:800;color:#0E8388;margin-top:20px">#BisaBersamaKometa</p>
+  </section>
+</div>`;
+const contact=(q)=>{const t=+(q.get('t')??-1);return head('Kontak & Kemitraan|Contact & Partnership','Sampaikan minat kolaborasi Anda.|Tell us about your collaboration interest.')+`<div class="w" style="padding:30px 20px">
+<div class="contact-info" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:28px">
+<section style="padding:22px;background:#F1F2F0;border-radius:12px">
+<h3>${T('Alamat Kantor|Office Address')}</h3>
+<p>Jl. Gatot Subroto No. 24–25, RT.2/RW.2, Kuningan Barat, Kecamatan Mampang Prapatan, Kota Jakarta Selatan, DKI Jakarta 12930</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Jl.+Gatot+Subroto+No.24-25+Jakarta+Selatan" target="_blank" rel="noopener">${T('Lihat di Google Maps|View on Google Maps')} ↗</a>
+</section>
+<section style="padding:22px;background:#F1F2F0;border-radius:12px">
+<h3>${T('Telepon & WhatsApp|Phone & WhatsApp')}</h3>
+<p>0815 1855 008</p>
+<a href="https://wa.me/628151855008" target="_blank" rel="noopener">${T('Hubungi melalui WhatsApp|Contact via WhatsApp')} ↗</a>
+</section>
+<section style="padding:22px;background:#F1F2F0;border-radius:12px">
+<h3>Instagram</h3>
+<p>@kometa.id</p>
+<a href="https://www.instagram.com/kometa.id/" target="_blank" rel="noopener">${T('Kunjungi Instagram KOMETA|Visit KOMETA Instagram')} ↗</a>
+</section>
+</div>
+<div class="note">${T('Pesan melalui formulir ini akan disimpan dalam sistem KOMETA untuk ditindaklanjuti oleh tim.|Messages submitted through this form will be stored in the KOMETA system for team follow-up.')}</div><form id="cf" novalidate><label>${T('Nama|Name')}<input name="name" autocomplete="name" required><span class="err" data-e="name"></span></label><label>Email<input name="email" type="email" autocomplete="email" required><span class="err" data-e="email"></span></label><label>${T('Jalur kemitraan|Partnership pathway')}<select name="type">${PART.map((p,i)=>`<option ${i===t?'selected':''}>${T(p)}</option>`).join('')}</select></label><label>${T('Pesan|Message')}<textarea name="msg" rows="5" required></textarea><span class="err" data-e="msg"></span></label><button class="btn d" type="submit">${T('Kirim Pesan|Submit Message')}</button><div id="fs-out" role="status"></div></form></div>`};
 const nf=()=>head('404|404','Halaman tidak ditemukan.|Page not found.')+`<div class="w" style="padding:30px 20px">${btn('','Kembali ke Beranda|Back to Home','d')}</div>`;
 
 /* KOMETA SECTOR DETAIL GIS 2026 */
@@ -191,7 +256,7 @@ const sectorDetail=(i)=>{
  <figure class="sector-hero-image"><img src="${['/assets/agriculture.jpeg','/assets/plantation.jpeg','/assets/aquaculture.jpeg','/assets/fisheries.jpeg','/assets/livestock.jpeg'][i]}" alt="${T(s[0])}" loading="lazy"></figure>
  <h2>${T('Apa yang dikembangkan KOMETA|What KOMETA develops')}</h2>
  <p class="sector-lead">${T(d.intro)}</p>
- ${section('1. GIS & Spatial Intelligence|1. GIS & Spatial Intelligence',d.gis)}
+ ${section('1. KOMETA Land Intelligence|1. KOMETA Land Intelligence',d.gis)}
  ${section('2. Analisis Potensi dan Kesesuaian|2. Potential and Suitability Analysis',d.analysis)}
  ${section('3. Perencanaan dan Monitoring Operasional|3. Operational Planning and Monitoring',d.operation)}
  ${section('4. Supply Chain dan Hilirisasi|4. Supply Chain and Downstream Development',d.chain)}
@@ -214,7 +279,7 @@ partner:()=>head('Kemitraan|Partnership','Bangun kolaborasi bersama KOMETA.|Buil
 contact
 };
 /* ================= RENDER ================= */
-function footer(){$('#foot').innerHTML=`<div class="w"><div class="fg"><div><h4>KOMETA</h4><p>${T('Ekosistem agromaritim terintegrasi yang menghubungkan lahan, manusia, teknologi, modal, produksi, dan pasar.|An integrated agromaritime ecosystem connecting land, people, technology, capital, production and markets.')}</p></div><div><h4>${T('Navigasi|Navigation')}</h4>${NAV.slice(0,6).map(n=>`<a href="#/${n[0]}">${T(n[1])}</a>`).join('')}</div><div><h4>${T('Platform Sektor|Sector Platforms')}</h4>${SECT.map((s,i)=>`<a href="#/sectors/${i}">KOMETA ${T(s[0])}</a>`).join('')}</div><div><h4>${T('Kemitraan & Kontak|Partnership & Contact')}</h4><a href="#/partner">${T('Kemitraan|Partnership')}</a><a href="#/contact">${T('Kontak|Contact')}</a><p>${T('Email, telepon, alamat: |Email, phone, address: ')}${ph()}</p><p>${T('Media sosial: |Social media: ')}${ph()}</p></div></div><div class="cp">© ${new Date().getFullYear()} KOMETA. ${T('Seluruh hak dilindungi.|All rights reserved.')}</div></div>`}
+function footer(){$('#foot').innerHTML=`<div class="w"><div class="fg"><div><h4>KOMETA</h4><p>${T('Ekosistem agromaritim terintegrasi yang menghubungkan lahan, manusia, teknologi, modal, produksi, dan pasar.|An integrated agromaritime ecosystem connecting land, people, technology, capital, production and markets.')}</p></div><div><h4>${T('Navigasi|Navigation')}</h4>${NAV.slice(0,6).map(n=>`<a href="#/${n[0]}">${T(n[1])}</a>`).join('')}</div><div><h4>${T('Platform Sektor|Sector Platforms')}</h4>${SECT.map((s,i)=>`<a href="#/sectors/${i}">KOMETA ${T(s[0])}</a>`).join('')}</div><div><h4>${T('Kemitraan & Kontak|Partnership & Contact')}</h4><a href="#/partner">${T('Kemitraan|Partnership')}</a><a href="#/contact">${T('Kontak|Contact')}</a><p><strong>${T('Alamat|Address')}</strong><br>Jl. Gatot Subroto No. 24–25, RT.2/RW.2, Kuningan Barat, Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12930</p><p><strong>${T('Telepon / WhatsApp|Phone / WhatsApp')}</strong><br><a href="https://wa.me/628151855008" target="_blank" rel="noopener">0815 1855 008</a></p><p><strong>Instagram</strong><br><a href="https://www.instagram.com/kometa.id/" target="_blank" rel="noopener">@kometa.id</a></p><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Gatot+Subroto+No.24-25+Jakarta+Selatan" target="_blank" rel="noopener">${T('Lihat lokasi di Google Maps|View location on Google Maps')} ↗</a></div></div><div class="cp">© ${new Date().getFullYear()} KOMETA. ${T('Seluruh hak dilindungi.|All rights reserved.')}</div></div>`}
 let io;function reveal(){io&&io.disconnect();const els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return}io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))}
 function bind(){const ring=$('#ring');if(ring)ring.onclick=e=>{const b=e.target.closest('.node');if(!b)return;ring.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n===b));const d=ECO[+b.dataset.i];$('#eco-d').innerHTML=`<b>${T(d[0])}</b><br>${T(d[1])}`};
 const pl=$('#pl');if(pl){const f=()=>{const s=$('#fs').value,r=$('#fr').value;const l=PROJ.filter(p=>(s===''||p.sec==s)&&(r===''||T(p.loc)===r));pl.innerHTML=l.length?l.map(card).join(''):`<p>${T('Belum ada proyek yang sesuai filter.|No projects match the filters.')}</p>`};$('#fs').onchange=f;$('#fr').onchange=f}

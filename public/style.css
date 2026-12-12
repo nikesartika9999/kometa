@@ -1,10 +1,10 @@
 :root{--g:#153D2E;--dg:#123629;--gold:#B89A58;--sage:#E9EEE8;--neu:#F5F6F2;--tx:#202A24}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tx);background:#fff;line-height:1.6;overflow-x:hidden}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tx);background:#F1F2F0;line-height:1.6;overflow-x:hidden}
 h1,h2,h3{line-height:1.15;margin:0 0 .6em;color:var(--g);letter-spacing:-.01em}
 h1{font-size:clamp(2.1rem,5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}h3{font-size:1.15rem}
 a{color:inherit}.w{max-width:1160px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#F1F2F0;padding:8px;z-index:99}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .top{position:sticky;top:0;z-index:50;background:rgba(18,54,41,.96);backdrop-filter:blur(8px)}
 .bar{display:flex;align-items:center;gap:16px;height:64px}
@@ -27,7 +27,7 @@ a{color:inherit}.w{max-width:1160px;margin:0 auto;padding:0 20px}
 .ey{color:var(--gold);font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;margin:0 0 10px}
 .lead{max-width:46em;font-size:1.08rem}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:28px}
-.card{background:#fff;border:1px solid #dde3da;border-radius:10px;padding:22px;transition:.25s;text-decoration:none;display:block;color:inherit}
+.card{background:#F1F2F0;border:1px solid #dde3da;border-radius:10px;padding:22px;transition:.25s;text-decoration:none;display:block;color:inherit}
 a.card:hover,.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,54,41,.14);border-color:var(--gold)}
 .dk .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}.dk .card p{color:#cbd8cd}
 .card .num{color:var(--gold);font-weight:800;font-size:.85rem}.card p{margin:.4em 0 0;font-size:.94rem}
@@ -41,7 +41,7 @@ a.card:hover,.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(
 .ring svg{position:absolute;inset:0;width:100%;height:100%}.ring line{stroke:var(--gold);stroke-width:.35;stroke-dasharray:2 2;animation:fl 3s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-8}}
 .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;letter-spacing:.12em;font-size:.85rem;box-shadow:0 0 0 8px var(--sage)}
-.node{position:absolute;transform:translate(-50%,-50%);width:27%;min-height:15%;padding:8px;border-radius:12px;background:#fff;border:2px solid #cfd8cc;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--g);transition:.2s}
+.node{position:absolute;transform:translate(-50%,-50%);width:27%;min-height:15%;padding:8px;border-radius:12px;background:#F1F2F0;border:2px solid #cfd8cc;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--g);transition:.2s}
 .node:hover,.node[aria-pressed=true]{border-color:var(--gold);background:var(--g);color:#fff}
 #eco-d{min-height:4.5em;text-align:center;max-width:36em;margin:0 auto}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.chips span{border:1px solid var(--gold);padding:5px 14px;border-radius:99px;font-size:.82rem;color:var(--g);background:#fff}
@@ -376,7 +376,7 @@ footer a:hover{transform:translateX(3px)}
   --neu: #f7f9fc;
   --tx: #26394b;
 }
-body { background:#fff; color:#26394b; }
+body { background:#F1F2F0; color:#26394b; }
 h1,h2,h3 { color:#305986; }
 
 .top {
@@ -571,5 +571,133 @@ h1,h2,h3 { color:#305986; }
   .logo img {
     width:230px !important;
     height:72px !important;
+  }
+}
+
+/* KOMETA — clean white corporate header */
+.top {
+  background: #F1F2F0 !important;
+  border-bottom: 2px solid #0e8388 !important;
+  box-shadow: 0 3px 14px rgba(48,89,134,.08) !important;
+}
+
+.top .bar {
+  background: #F1F2F0 !important;
+}
+
+.top nav a,
+.top nav button,
+#nav a,
+#nav button {
+  color: #305986 !important;
+  font-weight: 600 !important;
+}
+
+.top nav a:hover,
+.top nav button:hover,
+#nav a:hover,
+#nav button:hover {
+  color: #fdb034 !important;
+}
+
+.top nav a.active,
+#nav a.active,
+.top nav a[aria-current="page"] {
+  color: #0e8388 !important;
+}
+
+.lang button {
+  color: #305986 !important;
+  border-color: #305986 !important;
+  background: #F1F2F0 !important;
+}
+
+.lang button.active,
+.lang button[aria-pressed="true"] {
+  color: #ffffff !important;
+  background: #305986 !important;
+}
+
+.burger {
+  color: #305986 !important;
+  background: #F1F2F0 !important;
+  border-color: #305986 !important;
+}
+
+/* KOMETA — warm ivory header */
+.top,
+.top .bar {
+  background: #F5F1E8 !important;
+}
+
+.top {
+  border-bottom: 2px solid #0E8388 !important;
+  box-shadow: 0 3px 14px rgba(48,89,134,.07) !important;
+}
+
+.top nav a,
+.top nav button,
+#nav a,
+#nav button {
+  color: #305986 !important;
+}
+
+.lang button,
+.burger {
+  background: #EAE3D6 !important;
+  color: #305986 !important;
+  border-color: #D8CCB9 !important;
+}
+
+
+/* KOMETA — calm neutral visual system */
+:root {
+  --page-bg: #F1F2F0;
+  --surface-bg: #F1F2F0;
+  --navy: #305986;
+}
+
+body {
+  background-color: #F1F2F0 !important;
+}
+
+.top,
+.top .bar {
+  background: #F1F2F0 !important;
+}
+
+/* Larger KOMETA logo */
+.top .bar {
+  min-height: 138px !important;
+}
+
+.logo img {
+  width: 400px !important;
+  height: 122px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+
+.top nav a,
+.top nav button,
+#nav a,
+#nav button {
+  color: #305986 !important;
+}
+
+@media(max-width:1100px) {
+  .top .bar { min-height: 110px !important; }
+  .logo img {
+    width: 330px !important;
+    height: 100px !important;
+  }
+}
+
+@media(max-width:700px) {
+  .top .bar { min-height: 90px !important; }
+  .logo img {
+    width: 255px !important;
+    height: 78px !important;
   }
 }
